@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X</title>
+<meta name="claude:search" content="Bilingual (Arabic and English) portal named X for a scholarly publishing house, modelled on the layout of the ORCID website, with six mega menus whose items open as separate pages, and an email, Google and Apple sign-in screen. Audience tabs, quick links, a working author ID generator with checksum, featured news and a seven-step book publication workflow.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f3f6f7;--card:#fff;--ink:#12303f;--mute:#566d7b;--teal:#0e8f9c;--line:#d7e3e7;--hero1:#0b3b4a;--hero2:#4a2a63;--gold:#f2b705;--foot:#0f2a3d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a24;--soft:#10222f;--card:#12293a;--ink:#e8f4f6;--mute:#9db5c2;--teal:#3cc4d1;--line:#1f3b4c;--foot:#06111a}}
+:root[data-theme="dark"]{--bg:#0b1a24;--soft:#10222f;--card:#12293a;--ink:#e8f4f6;--mute:#9db5c2;--teal:#3cc4d1;--line:#1f3b4c;--foot:#06111a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 'Plus Jakarta Sans','Cairo',system-ui,sans-serif}
+[dir=rtl] body,[dir=rtl] button,[dir=rtl] input{font-family:'Cairo','Plus Jakarta Sans',system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+.bar{height:26px;background:var(--gold)}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:16px 0}
+.logo{font-weight:800;font-size:30px;color:var(--teal);line-height:1}.logo small{display:block;font-size:11px;font-weight:400;color:var(--mute);margin-top:6px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tools a{color:var(--teal);font-weight:600;font-size:13px;text-decoration:none}
+select,.sr input{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:6px 8px;font-size:13px}
+.sr{display:flex}.sr input{border-radius:4px 0 0 4px;width:190px;direction:ltr}[dir=rtl] .sr input{border-radius:0 4px 4px 0}
+.sr button{background:#4b5b66;border:0;color:#fff;padding:0 12px;border-radius:0 4px 4px 0;cursor:pointer}[dir=rtl] .sr button{border-radius:4px 0 0 4px}
+nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:26px;overflow-x:auto}nav a{color:var(--ink);text-decoration:none;font-size:13px;padding:12px 0;white-space:nowrap}nav a:hover{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.sres{font-size:13px;color:var(--mute);padding:8px 0;min-height:34px}
+.hero{background:linear-gradient(120deg,var(--hero1) 55%,var(--hero2));color:#fff;border-radius:4px;margin-top:8px;padding:20px 0 0;overflow:hidden}
+.hero h2{margin:0 20px 14px;font-size:28px}
+.tabs{display:flex;gap:6px;padding:0 20px;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.2)}
+.tabs button{background:none;border:2px solid transparent;color:#fff;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{border-color:#e0457b}
+.pane{padding:22px 20px 26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pane p{grid-column:1/3;margin:0 0 6px;max-width:62ch;color:#e6f2f5}
+.pc{border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:16px;background:rgba(0,0,0,.18)}
+.pc b{display:block;margin-bottom:4px}.pc span{font-size:13px;color:#d4e6eb}
+.quick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:#f1f8e8;border:1px solid #b7d98a;border-radius:4px;padding:14px;margin:24px 0}
+:root[data-theme=dark] .quick{background:#16301f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .quick{background:#16301f}}
+.quick a{display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none;font-size:12px;line-height:1.35}.quick a:hover{color:var(--teal)}
+.quick i{font-style:normal;font-size:20px}
+.news{background:var(--soft);padding:28px;display:grid;grid-template-columns:1.6fr 1fr;gap:28px;border-radius:4px}
+.tag{display:inline-block;font-size:10px;background:#e8e0f3;color:#4a2a63;padding:2px 8px;border-radius:3px;margin-bottom:12px}
+.news h3{font-size:24px;margin:0 0 12px;line-height:1.3}.news p{color:var(--mute);font-size:14px}
+.side{background:var(--card);border:1px solid var(--line);padding:18px;border-radius:4px;font-size:13px}
+.side h4{margin:0 0 4px;font-size:13px}.side p{margin:0 0 14px;font-size:13px}.side div+div{border-top:1px solid var(--line);padding-top:14px}
+.idc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;margin-top:12px}
+.idrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.idrow input{flex:1;min-width:180px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:10px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:99px;padding:10px 24px;font-weight:600;cursor:pointer}
+.out{background:var(--soft);border-radius:4px;padding:12px;min-height:50px}.out b{display:block;font-size:20px;letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
+h2.s{font-size:26px;margin:44px 0 6px}.sub{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:42px 1fr;gap:14px;border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--card)}
+.steps li::before{content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps h3{margin:0;font-size:16px}.steps p{margin:0;color:var(--mute);font-size:13px}
+footer{background:var(--foot);color:#cfe3ea;padding:24px 0;font-size:13px;text-align:center;margin-top:48px}
+#nav .w{flex-wrap:wrap;gap:4px 22px;overflow:visible;position:relative}
+#nav .t{background:none;border:0;border-bottom:2px solid transparent;padding:12px 0;font-size:13px;font-weight:600;color:var(--teal);cursor:pointer;text-transform:uppercase}
+#nav .t::after{content:" ⌄"}#nav .t[aria-expanded=true]{color:var(--ink);border-color:var(--ink)}
+.mp{position:absolute;top:100%;inset-inline:20px;background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;box-shadow:0 14px 30px rgba(0,0,0,.18);z-index:20;padding:22px;display:grid;grid-template-columns:repeat(var(--c),1fr);gap:20px;max-height:72vh;overflow:auto}
+.mp[hidden],#page[hidden],#home[hidden]{display:none}
+.mp a{display:block;padding:5px 0;font-size:13px;line-height:1.4;color:var(--teal);text-decoration:none;white-space:normal}
+.mp a.h{font-weight:700;color:var(--ink);margin-top:8px}.mp a:hover{text-decoration:underline}
+.pg{padding:24px 0;min-height:50vh}.bc{font-size:13px;color:var(--mute);margin-bottom:10px}.bc a{color:var(--teal)}
+.pg h1{font-size:30px;margin:0 0 12px}.pg p{color:var(--mute);max-width:62ch}
+.rel{margin:20px 0}.rel a{display:block;color:var(--teal);padding:4px 0}
+.si{max-width:400px;margin:20px auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
+.si .o{width:100%;display:flex;gap:10px;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px;margin-bottom:10px;cursor:pointer;font-weight:600}
+.si input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:10px;margin-bottom:10px;direction:ltr}
+.si .btn{width:100%;border-radius:6px}.or{text-align:center;color:var(--mute);margin:12px 0;font-size:13px}
+.sw{display:flex;gap:18px;margin-bottom:16px}.sw button{background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;font-weight:600;cursor:pointer;color:var(--mute)}.sw button[aria-pressed=true]{color:var(--ink);border-color:var(--teal)}
+.msg{font-size:13px;margin-top:10px;min-height:20px}
+@media(max-width:800px){.mp{grid-template-columns:1fr 1fr}}@media(max-width:520px){.mp{grid-template-columns:1fr}}
+.ban{position:relative;border-radius:8px;overflow:hidden;color:#fff;margin:8px 0 24px}.ban svg{display:block;width:100%;height:190px}
+.bt{position:absolute;inset:0;padding:26px 30px;display:flex;flex-direction:column;justify-content:flex-end}.bt h1{margin:0;font-size:clamp(24px,4vw,36px)}.bt .bc,.bt .bc a{color:#e5f3f6}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:28px;padding-bottom:20px}.lead{font-size:18px;line-height:1.7;color:var(--ink);margin-top:0}
+.cds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.cd{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}.cd h3{margin:0 0 6px;font-size:15px;color:var(--teal)}.cd p{margin:0;font-size:13px;color:var(--mute)}
+.cta2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--soft);border-radius:8px;padding:18px}.cta2 .btn{text-decoration:none}
+aside.rel{background:var(--soft);border-radius:8px;padding:16px;align-self:start;margin:0}
+@media(max-width:800px){.cols{grid-template-columns:1fr}.cds{grid-template-columns:1fr}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.logo{display:flex;align-items:center;gap:12px}.mk{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,var(--teal),#0b3b4a);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;box-shadow:0 6px 16px rgba(14,143,156,.35)}.logo small{margin:0;max-width:150px}
+h1,h2,h3{letter-spacing:-.01em}
+.hero{position:relative;border-radius:14px;box-shadow:0 20px 50px rgba(11,59,74,.25)}.hero h2{font-size:34px}.hero>*{position:relative}
+.hero>.ha{position:absolute;inset-block:0;inset-inline-end:0;width:36%;opacity:.4;pointer-events:none}.ha svg{width:100%;height:100%;display:block}
+.pc,.cd,.idc,.side,.steps li,.quick,.news{border-radius:12px}
+.pc,.cd{transition:transform .15s,box-shadow .15s}.pc:hover,.cd:hover{transform:translateY(-2px)}
+.cd{box-shadow:0 2px 10px rgba(11,59,74,.06)}.cd:hover{box-shadow:0 8px 22px rgba(11,59,74,.14)}
+.idc{box-shadow:0 10px 30px rgba(11,59,74,.08)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:26px 0 0;text-align:center}.stats b{display:block;font-size:32px;line-height:1.2;color:var(--teal)}.stats span{font-size:13px;color:var(--mute)}
+footer{text-align:start;padding:38px 0 18px}footer .w{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}footer a{display:block;color:#cfe3ea;text-decoration:none;padding:3px 0;font-size:13px}footer a:hover{text-decoration:underline}footer b{color:#fff;display:block;margin-bottom:8px}
+.cp{text-align:center;border-top:1px solid rgba(255,255,255,.12);margin-top:26px;padding-top:16px;font-size:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:800px){footer .w{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.ha{display:none}}
+@media(max-width:800px){.quick{grid-template-columns:1fr 1fr}.news{grid-template-columns:1fr}.pane{grid-template-columns:1fr}.pane p{grid-column:1}}
+</style>
+</head>
+<body>
+<div class="w">
+ <div class="top">
+  <div class="logo"><span class="mk">X</span><small data-k="tag"></small></div>
+  <div class="tools">
+   <a href="#signin" data-k="sign"></a>
+   <select id="lang" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option></select>
+   <form class="sr" id="sf" onsubmit="return false"><input id="q" data-p="sph" aria-label="Search"><button id="sb" type="button" aria-label="Search">🔍</button></form>
+  </div>
+ </div>
+</div>
+<nav id="nav"></nav>
+<div class="w" id="home">
+ <div class="sres" id="sres" aria-live="polite"></div>
+ <div class="hero">
+  <h2 data-k="isfor"></h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="pane" id="pane" role="tabpanel"></div>
+ </div>
+ <div class="stats" id="stats"></div>
+ <div class="quick" id="quick"></div>
+ <div class="idc" id="id">
+  <h2 style="margin:0;font-size:20px" data-k="idt"></h2><div style="color:var(--mute)" data-k="ids"></div>
+  <div class="idrow"><input id="nm" data-p="ph" autocomplete="name"><button class="btn" id="gen" type="button" data-k="reg"></button></div>
+  <div class="out" id="out" aria-live="polite"></div>
+ </div>
+ <h2 class="s" id="workflow" data-k="wt"></h2><p class="sub" data-k="ws"></p>
+ <ol class="steps" id="steps"></ol>
+ <h2 class="s" id="news" data-k="nt"></h2>
+ <div class="news">
+  <div><span class="tag" data-k="nf"></span><h3 data-k="nh"></h3><p data-k="np1"></p><p data-k="np2"></p></div>
+  <div class="side" id="side"></div>
+ </div>
+</div>
+<div class="w" id="page" hidden></div>
+<footer><div class="w" id="ft"></div><div class="cp">X · info@x.example · <span data-k="f"></span></div></footer>
+<script>
+var T={
+en:{tag:"Connecting authors and readers",sign:"Sign in / Register",sph:"Search by ID",ph:"Full name",n1:"About",n2:"For authors",n3:"Membership",n4:"Publishing workflow",n5:"Documentation",n6:"News and events",
+isfor:"X is for…",idt:"Get my author ID",ids:"A free 16-character identifier. Its last character is a check digit, and it can be X.",reg:"Create ID",
+idok:"ID created for",idno:"Enter your full name first.",idnote:"Demo only. Nothing is saved.",sv:"is a valid ID format.",si:"is not a valid ID. Check the digits.",
+wt:"How every book is made",ws:"Each title follows the same seven stages, so authors always know what comes next.",
+nt:"Featured news",nf:"FEATURED NEWS",nh:"Every book now has a tracked path from draft to second edition",
+np1:"Authors can see which of the seven stages their manuscript is in, from the first draft through editorial assessment, editing, production and release.",
+np2:"Verified affiliations on author records help readers and libraries trust who wrote what. Institutions can confirm their researchers directly.",f:"Your work. Your identity. Our press.",
+side:[["New guide videos","Short walkthroughs on adding a work, linking your institution and preparing a manuscript."],["Reviewer credit pilot","Reviewers who help with editorial assessment will have their contribution added to their records."],["Book fair season","Meet the editors at our stand and bring your chapter outline."]],
+q:[["🆔","Get my ID","id"],["🛠️","Fix my record","id"],["🏷️","Member benefits","news"],["🏛️","Join as an institution","news"],["🔌","Use the API","news"],["✅","Certified service providers","news"]],
+tabs:[["Authors","A free, unique and permanent ID for every author. Use it to claim credit and to cut repeated form-filling when you submit.",["Uniquely yours","Stand out and get credit for your work, even when others share your name."],["Portable profile","Share your details with manuscripts, funders and repositories in one step."]],
+["Universities","Give your researchers one trusted identity and show your institution's output.",["Verified affiliations","Confirm who belongs to your institution on their records."],["Visible output","See your institution's books and articles in one place."]],
+["Publishers","Connect authors and reviewers to their contributions from submission to release.",["Smooth submission","Details arrive with the manuscript, with the author's consent."],["Reviewer credit","Give peer reviewers recognition for their editorial work."]],
+["Vendors","Build tools that read and write author records through open interfaces.",["Open integrations","Connect your system using our public API."],["Certified services","Apply to be listed as a certified provider."]],
+["Government","Rely on clean, consistent records about national research output.",["Reliable data","One identifier removes duplicates and name confusion."],["Less paperwork","Reuse data instead of asking researchers again."]],
+["Funders","Link awards to the people and books they support.",["Grants linked to people","Show which author each award supports."],["Easy reporting","Pull outputs automatically at reporting time."]]],
+w:[["Manuscript development","The author completes the draft and chapter structure."],["Editorial assessment","We review originality, audience, relevance and quality."],["Professional editing","Language editing, structural editing and fact-checking."],["Design and production","Cover, layout, typography, references and final formatting."],["Legal and publication preparation","Copyright documentation, ISBN and metadata."],["Publication and distribution","Print and digital release, marketing and institutional outreach."],["Post-publication review","Sales, reader feedback, corrections and future editions."]]},
+ar:{tag:"نربط المؤلفين بالقرّاء",sign:"تسجيل الدخول / إنشاء حساب",sph:"ابحث بالمعرّف",ph:"الاسم الكامل",n1:"من نحن",n2:"للمؤلفين",n3:"العضوية",n4:"مراحل النشر",n5:"التوثيق",n6:"الأخبار والفعاليات",
+isfor:"X مخصصة لـ…",idt:"احصل على معرّف المؤلف",ids:"معرّف مجاني من 16 خانة. الخانة الأخيرة رقم تحقق وقد تكون X.",reg:"إنشاء المعرّف",
+idok:"تم إنشاء المعرّف لـ",idno:"أدخل اسمك الكامل أولًا.",idnote:"للتجربة فقط. لا يتم حفظ أي شيء.",sv:"صيغة معرّف صحيحة.",si:"ليس معرّفًا صحيحًا. راجع الأرقام.",
+wt:"كيف يُنتج كل كتاب",ws:"يمر كل عنوان بالمراحل السبع نفسها، ليعرف المؤلف دائمًا الخطوة التالية.",
+nt:"أبرز الأخبار",nf:"خبر مميز",nh:"لكل كتاب الآن مسار متتبَّع من المسودة إلى الطبعة الثانية",
+np1:"يستطيع المؤلف معرفة المرحلة التي وصلت إليها مخطوطته من بين المراحل السبع، من المسودة الأولى حتى التقييم والتحرير والإنتاج والإصدار.",
+np2:"تساعد الانتماءات الموثّقة في سجلات المؤلفين القرّاء والمكتبات على الوثوق بمن كتب ماذا، ويمكن للمؤسسات تأكيد باحثيها مباشرة.",f:"أعمالك. هويتك. دارنا.",
+side:[["فيديوهات إرشادية جديدة","شروحات قصيرة لإضافة عمل وربط مؤسستك وتجهيز المخطوطة."],["تجربة اعتماد المحكّمين","سيُضاف إسهام المحكّمين في التقييم التحريري إلى سجلاتهم."],["موسم معارض الكتب","قابل المحررين في جناحنا وأحضر هيكل فصولك."]],
+q:[["🆔","احصل على معرّفي","id"],["🛠️","صحّح سجلي","id"],["🏷️","مزايا العضوية","news"],["🏛️","انضم كمؤسسة","news"],["🔌","استخدم الواجهة البرمجية","news"],["✅","مزوّدو الخدمة المعتمدون","news"]],
+tabs:[["المؤلفون","معرّف مجاني وفريد ودائم لكل مؤلف. استخدمه لنَيل التقدير ولتقليل تكرار تعبئة النماذج عند التقديم.",["فريد لك وحدك","تميّز ونل التقدير على عملك حتى لو شاركك غيرك الاسم."],["ملف قابل للنقل","شارك بياناتك مع المخطوطات والممولين والمستودعات بخطوة واحدة."]],
+["الجامعات","امنح باحثيك X موثوقة واحدة وأظهر إنتاج مؤسستك.",["انتماءات موثّقة","أكّد من ينتمي إلى مؤسستك في سجلاتهم."],["إنتاج ظاهر","اطّلع على كتب مؤسستك ومقالاتها في مكان واحد."]],
+["الناشرون","اربط المؤلفين والمحكّمين بإسهاماتهم من التقديم حتى الإصدار.",["تقديم سلس","تصل البيانات مع المخطوطة بموافقة المؤلف."],["اعتماد المحكّمين","امنح المحكّمين تقديرًا لعملهم التحريري."]],
+["مزوّدو الأدوات","ابنِ أدوات تقرأ سجلات المؤلفين وتكتب فيها عبر واجهات مفتوحة.",["تكامل مفتوح","اربط نظامك عبر واجهتنا البرمجية العامة."],["خدمات معتمدة","قدّم طلبًا للإدراج كمزوّد معتمد."]],
+["الجهات الحكومية","اعتمد على سجلات نظيفة ومتسقة عن الإنتاج البحثي الوطني.",["بيانات موثوقة","معرّف واحد يزيل التكرار والتباس الأسماء."],["ورقيات أقل","أعد استخدام البيانات بدل سؤال الباحثين مجددًا."]],
+["الممولون","اربط المِنح بالأشخاص والكتب التي تدعمها.",["منح مرتبطة بالأشخاص","اعرف أي مؤلف تدعمه كل منحة."],["تقارير سهلة","اسحب المخرجات تلقائيًا وقت إعداد التقرير."]]],
+w:[["تطوير المخطوطة","يُكمل المؤلف المسودة وهيكل الفصول."],["التقييم التحريري","مراجعة الأصالة والجمهور والصلة والجودة."],["التحرير المهني","تحرير لغوي وبنيوي وتدقيق المعلومات."],["التصميم والإنتاج","الغلاف والتنسيق والخطوط والمراجع والإخراج النهائي."],["التحضير القانوني والنشر","وثائق حقوق النشر وISBN والبيانات الوصفية."],["النشر والتوزيع","إصدار ورقي ورقمي وتسويق وتواصل مؤسسي."],["مراجعة ما بعد النشر","المبيعات وآراء القرّاء والتصحيحات والطبعات القادمة."]]}};
+var L="en",tab=0,last=null,sm=null;
+try{L=localStorage.getItem("lang")||"en"}catch(e){}
+function chk(s){var t=0;for(var i=0;i<15;i++)t=(t+ +s[i])*2;var r=(12-t%11)%11;return r==10?"X":String(r)}
+function fmt(s){return s.match(/.{4}/g).join("-")}
+function make(){var s="";for(var i=0;i<15;i++)s+=Math.floor(Math.random()*10);return fmt(s+chk(s))}
+function valid(v){var s=v.replace(/[-\s]|^https?:\/\/orcid\.org\//g,"").toUpperCase();return /^\d{15}[\dX]$/.test(s)&&chk(s)==s[15]?fmt(s):null}
+function render(){
+ var t=T[L],d=document.documentElement;d.lang=L;d.dir=L=="ar"?"rtl":"ltr";document.title="X";
+ document.querySelectorAll("[data-k]").forEach(function(e){e.textContent=t[e.dataset.k]});
+ document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=t[e.dataset.p]});
+ document.getElementById("lang").value=L;
+ document.getElementById("tabs").innerHTML=t.tabs.map(function(x,i){return '<button role="tab" aria-selected="'+(i==tab)+'" data-i="'+i+'">'+x[0]+'</button>'}).join("");
+ var x=t.tabs[tab];
+ document.getElementById("pane").innerHTML='<p>'+x[1]+'</p><div class="pc"><b>'+x[2][0]+'</b><span>'+x[2][1]+'</span></div><div class="pc"><b>'+x[3][0]+'</b><span>'+x[3][1]+'</span></div>';
+ document.getElementById("quick").innerHTML=t.q.map(function(q){return '<a href="#'+q[2]+'"><i>'+q[0]+'</i><span>'+q[1]+'</span></a>'}).join("");
+ document.getElementById("steps").innerHTML=t.w.map(function(c){return '<li><div><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div></li>'}).join("");
+ document.getElementById("side").innerHTML=t.side.map(function(c){return '<div><h4>'+c[0]+'</h4><p>'+c[1]+'</p></div>'}).join("");
+ show();srch();
+}
+function show(){var t=T[L],o=document.getElementById("out");
+ if(!last)o.textContent=t.idnote;else if(!last.id)o.textContent=t.idno;
+ else{o.textContent=t.idok+" ";o.append(last.name);var b=document.createElement("b");b.textContent=last.id;o.append(b)}}
+function srch(){var e=document.getElementById("sres"),t=T[L];e.textContent="";
+ if(sm===null)return;var s=document.createElement("b");s.textContent=sm.v+" ";e.append(s,document.createTextNode(sm.ok?t.sv:t.si))}
+document.getElementById("tabs").onclick=function(e){var b=e.target.closest("button");if(b){tab=+b.dataset.i;render()}};
+document.getElementById("lang").onchange=function(){L=this.value;try{localStorage.setItem("lang",L)}catch(e){}render()};
+document.getElementById("gen").onclick=function(){var n=document.getElementById("nm").value.trim();last=n?{id:make(),name:n}:{id:"",name:""};show()};
+document.getElementById("sb").onclick=function(){var v=document.getElementById("q").value.trim();if(!v){sm=null}else{var f=valid(v);sm={v:f||v,ok:!!f}}srch()};
+document.getElementById("q").onkeydown=function(e){if(e.key=="Enter")document.getElementById("sb").click()};
+render();
+var MN=[
+["About|عن X",[
+["*About X|عن X","*Our Mission|رسالتنا","X 2030: Advancing the Future of Research|X 2030: مستقبل البحث العلمي","X Trust|ثقة X","Annual Reports|التقارير السنوية","DEI at X|التنوع والإنصاف والشمول","Our First Decade: From Startup to Sustainability|عقدنا الأول: من التأسيس إلى الاستدامة"],
+["*Team|الفريق","Board|مجلس الإدارة","Team|فريق العمل","Work with Us!|اعمل معنا!","Partners|الشركاء","*Our Community|مجتمعنا","Consortia Interest Group|مجموعة اهتمام الاتحادات","Funders Interest Group|مجموعة اهتمام الممولين","Researcher Advisory Council|المجلس الاستشاري للباحثين","Historical Community|المجتمع التاريخي","Community Partners|شركاء المجتمع","Peer ID and Scholarly Infrastructure Providers|مزوّدو المعرّفات والبنية التحتية العلمية"],
+["*Services|الخدمات","Affiliation Manager|مدير الانتماءات","Member Portal|بوابة الأعضاء","Annual data files|ملفات البيانات السنوية","Member API|واجهة الأعضاء البرمجية","Public API|الواجهة البرمجية العامة","X Registry|سجل X"],
+["*Governance|الحوكمة","Audit and Risk Committee|لجنة التدقيق والمخاطر","Board Charter|ميثاق المجلس","Board Elections|انتخابات المجلس","Board Nominating Committee|لجنة الترشيح","Bylaws|اللوائح الداخلية","Certificate of Incorporation|شهادة التأسيس","Executive Committee Charter|ميثاق اللجنة التنفيذية","Finance Committee Charter|ميثاق اللجنة المالية","Membership and Fees Charter|ميثاق العضوية والرسوم"],
+["*Policies|السياسات","API Version Policy|سياسة إصدارات الواجهة","Brand Guidelines|إرشادات العلامة","Contract and Invoicing Policy|سياسة العقود والفوترة","Dispute Procedures|إجراءات النزاعات","Open Source Project License|ترخيص المشاريع مفتوحة المصدر","Guidance on Publishing Service Providers|إرشادات لمزوّدي خدمات النشر","Policy on Mergers and Acquisitions|سياسة الاندماج والاستحواذ","Privacy Policy|سياسة الخصوصية","Public APIs Terms of Service|شروط الواجهات العامة","Public Data File Use Policy|سياسة استخدام ملف البيانات العام","Terms of Use|شروط الاستخدام","Whistleblower Policy|سياسة الإبلاغ عن المخالفات"]]],
+["For Authors|للمؤلفين",[
+["*X for Researchers|X للباحثين","*Researcher FAQ|أسئلة الباحثين"],["*Video Tutorials|دروس مرئية","*Publishing Workflow|مراحل النشر@p-workflow"],["*Your X Record|سجلك في X","*Get Help|احصل على مساعدة"]]],
+["Membership|العضوية",[
+["*Membership is for Organizations|العضوية للمؤسسات","For Funders and Facilities|للممولين والمرافق","For Government and Policy Makers|للجهات الحكومية وصنّاع القرار","For Publishers|للناشرين","For Journal Editors|لمحرري المجلات","For Universities and Research Institutions|للجامعات والمعاهد البحثية"],
+["*Request Membership|اطلب العضوية","*Member List|قائمة الأعضاء","*How we set our fees|كيف نحدد رسومنا","*Terms and Conditions for Direct Member Organizations|شروط وأحكام المؤسسات الأعضاء مباشرة","*Affiliate Network|شبكة الشركاء","Affiliate Network Coordinator Roles and Responsibilities|أدوار ومسؤوليات منسّق الشبكة"],
+["*Vendors and Service Providers|المزوّدون ومقدمو الخدمات","Become a Certified Service Provider|كن مزوّد خدمة معتمدًا","Certified Service Providers List|قائمة مزوّدي الخدمة المعتمدين","*Criteria and Best Practices|المعايير وأفضل الممارسات","Discovery Systems|أنظمة الاكتشاف","Manuscript Submission Systems|أنظمة تقديم المخطوطات","Research Information Systems|أنظمة معلومات البحث","Repository Systems|أنظمة المستودعات","Grant Application Systems|أنظمة طلبات المنح"],
+["*Consortia|الاتحادات","Building a Successful Consortium|بناء اتحاد ناجح","Consortia Lead Agreement|اتفاقية قيادة الاتحاد","Consortia Onboarding Checklist|قائمة إعداد الاتحاد","Regional Consortia|الاتحادات الإقليمية","Roles and Responsibilities of Consortia|أدوار ومسؤوليات الاتحادات","*Consortia Tools|أدوات الاتحادات","Affiliation Manager|مدير الانتماءات","Member Portal|بوابة الأعضاء"]]],
+["Documentation|التوثيق",[
+["*Documentation|التوثيق","*Workflows|مسارات العمل","Journal Articles|المقالات العلمية","Employment|التوظيف","Peer Review|التحكيم","Funder and Grants|الممولون والمنح","View More|عرض المزيد"],
+["*Integration Guide|دليل التكامل","Getting Started with Your Integration|البدء بتكاملك","Registering a Member API Client|تسجيل عميل واجهة الأعضاء","Integration and API FAQ|أسئلة التكامل والواجهة","View More|عرض المزيد"],
+["*Integration Best Practices|أفضل ممارسات التكامل","Collecting and sharing IDs|جمع المعرّفات ومشاركتها","Discovery Systems|أنظمة الاكتشاف","Grant Application Systems|أنظمة طلبات المنح","Manuscript Submission Systems|أنظمة تقديم المخطوطات","Repository Systems|أنظمة المستودعات","Research Information Systems|أنظمة معلومات البحث"],
+["*Member Portal|بوابة الأعضاء","Account Management Guide|دليل إدارة الحساب","Affiliation Manager Guide|دليل مدير الانتماءات","Manage Membership Info Guide|دليل إدارة بيانات العضوية","Member Reporting Guide|دليل تقارير الأعضاء"]]],
+["Resources|الموارد",[
+["*Resources|الموارد","*Global Participation Program|برنامج المشاركة العالمية","Community Partners|شركاء المجتمع","Global Participation Fund|صندوق المشاركة العالمية","Proposal Submission|تقديم المقترحات","Fund FAQ|أسئلة الصندوق","Evaluation Rubric|معيار التقييم","Fund Outcomes|مخرجات الصندوق"],
+["*Integration Resources|موارد التكامل","API Documentation|وثائق الواجهة","For Developers|للمطورين","API Users Group|مجموعة مستخدمي الواجهة","Register a Sandbox API Client|تسجيل عميل تجريبي","Register a Production API Client|تسجيل عميل إنتاجي"],
+["*Other Resources|موارد أخرى","Give Feedback|أرسل ملاحظاتك","Brand Guidelines|إرشادات العلامة","Brand Library|مكتبة العلامة","ID display guidelines|إرشادات عرض المعرّف","Outreach Resources|موارد التوعية","Public Data File|ملف البيانات العام","Statistics|الإحصاءات"]]],
+["News & Events|الأخبار والفعاليات",[
+["*Upcoming Events & News|الفعاليات والأخبار القادمة","*News|الأخبار","X News|أخبار X","Consortia News|أخبار الاتحادات","Registry Release Notes|ملاحظات إصدار السجل","Integration News|أخبار التكامل","Blog|المدونة","Product Updates|تحديثات المنتج","Use Cases|حالات الاستخدام"],
+["*Events|الفعاليات","Events Calendar|تقويم الفعاليات","In Person Events|فعاليات حضورية","Webinars|ندوات عبر الإنترنت","On-Demand|عند الطلب"],
+["*Member News|أخبار الأعضاء","New Certified Service Providers|مزوّدون معتمدون جدد","New Integrations|تكاملات جديدة","New Members|أعضاء جدد"]]]];
+var P={en:{home:"Home",intro:"This page belongs to the “%m” section. The X team will publish the details about “%t” here.",rel:"Related pages",id:"Get my author ID",si:"Sign in",cr:"Create account",g:"Continue with Google",a:"Continue with Apple",or:"or use your email",em:"Email address",pw:"Password",bad:"Enter a valid email address.",short:"Use a password with at least 8 characters.",ok1:"Signed in as ",ok2:"Account created for ",pv:"Demo: this button would open the %p sign-in window once the site has a server.",demo:"Demo only. No real account is created. Real sign-in needs a server connected to Google, Apple and an email service."},
+ar:{home:"الرئيسية",intro:"تنتمي هذه الصفحة إلى قسم «%m». سينشر فريق دار X هنا تفاصيل «%t».",rel:"صفحات ذات صلة",id:"احصل على معرّف المؤلف",si:"تسجيل الدخول",cr:"إنشاء حساب",g:"المتابعة عبر Google",a:"المتابعة عبر Apple",or:"أو استخدم بريدك الإلكتروني",em:"البريد الإلكتروني",pw:"كلمة المرور",bad:"أدخل بريدًا إلكترونيًا صحيحًا.",short:"استخدم كلمة مرور من 8 خانات على الأقل.",ok1:"تم تسجيل الدخول باسم ",ok2:"تم إنشاء حساب لـ ",pv:"تجريبي: سيفتح هذا الزر نافذة دخول %p عند ربط الموقع بخادم.",demo:"للتجربة فقط. لا يُنشأ حساب حقيقي. يحتاج الدخول الفعلي إلى خادم مرتبط بـ Google وApple وخدمة بريد."}};
+function tx(s){var p=s.split("@")[0].split("|");return L=="ar"?p[1]:p[0]}
+function buildNav(){var h='<div class="w">';
+ MN.forEach(function(m,k){h+='<button class="t" type="button" data-m="'+k+'" aria-expanded="false">'+tx(m[0])+'</button>'});
+ MN.forEach(function(m,k){h+='<div class="mp" hidden id="mp'+k+'" style="--c:'+m[1].length+'">';
+  m[1].forEach(function(c,ci){h+='<div>';c.forEach(function(s,i){var hd=s[0]=="*",t=hd?s.slice(1):s,r=t.split("@")[1]||"p-"+k+"-"+ci+"-"+i;h+='<a'+(hd?' class="h"':'')+' href="#'+r+'">'+tx(t)+'</a>'});h+='</div>'});h+='</div>'});
+ document.getElementById("nav").innerHTML=h+'</div>'}
+function closeM(){document.querySelectorAll("#nav .t").forEach(function(b){b.setAttribute("aria-expanded","false")});document.querySelectorAll(".mp").forEach(function(p){p.hidden=true})}
+document.getElementById("nav").onclick=function(e){var b=e.target.closest(".t");if(!b)return;var o=b.getAttribute("aria-expanded")=="true";closeM();if(!o){b.setAttribute("aria-expanded","true");document.getElementById("mp"+b.dataset.m).hidden=false}};
+document.addEventListener("click",function(e){if(!e.target.closest("#nav"))closeM()});
+document.addEventListener("keydown",function(e){if(e.key=="Escape")closeM()});
+function pageHtml(h,m){var p=P[L],bc='<div class="bc"><a href="#home">'+p.home+'</a> › ';
+ if(h=="signin")return '<div class="pg">'+bc+p.si+'</div></div><div class="si"><div class="sw"><button type="button" aria-pressed="true" data-md="0">'+p.si+'</button><button type="button" aria-pressed="false" data-md="1">'+p.cr+'</button></div><button class="o" type="button" data-pv="Google"><b style="color:#4285f4">G</b>'+p.g+'</button><button class="o" type="button" data-pv="Apple">🍎 '+p.a+'</button><div class="or">'+p.or+'</div><input id="em" type="email" autocomplete="email" placeholder="'+p.em+'"><input id="pw" type="password" autocomplete="current-password" placeholder="'+p.pw+'"><button class="btn" id="go" type="button">'+p.si+'</button><div class="msg" id="msg" aria-live="polite"></div><small style="color:var(--mute)">'+p.demo+'</small></div>';
+ if(h=="p-workflow")return '<div class="pg">'+bc+tx(MN[1][0])+' › '+tx("Publishing Workflow|مراحل النشر")+'</div><h1>'+T[L].wt+'</h1><p>'+T[L].ws+'</p></div><ol class="steps">'+T[L].w.map(function(c){return '<li><div><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div></li>'}).join("")+'</ol>';
+ var mi=+m[1],col=MN[mi]&&MN[mi][1][+m[2]],s=col&&col[+m[3]];if(!s)return '<div class="pg"><a href="#home">'+p.home+'</a></div>';
+ var raw=s[0]=="*"?s.slice(1):s,ti=tx(raw),ml=tx(MN[mi][0]);
+ return '<div class="pg">'+bc+ml+' › '+ti+'</div><h1>'+ti+'</h1><p>'+p.intro.replace("%m",ml).replace("%t",ti)+'</p><div class="rel"><b>'+p.rel+'</b>'+col.map(function(x,i){var r=x[0]=="*"?x.slice(1):x;return i==+m[3]?"":'<a href="#p-'+mi+'-'+m[2]+'-'+i+'">'+tx(r)+'</a>'}).join("")+'</div><a class="btn" style="text-decoration:none;display:inline-block" href="#signin">'+p.id+'</a></div>'}
+function bindSign(){var md=0,p=P[L],g=function(i){return document.getElementById(i)};
+ document.querySelectorAll("[data-md]").forEach(function(b){b.onclick=function(){md=+b.dataset.md;document.querySelectorAll("[data-md]").forEach(function(x){x.setAttribute("aria-pressed",x==b)});g("go").textContent=md?p.cr:p.si;g("pw").autocomplete=md?"new-password":"current-password"}});
+ document.querySelectorAll("[data-pv]").forEach(function(b){b.onclick=function(){g("msg").textContent=p.pv.replace("%p",b.dataset.pv)}});
+ g("go").onclick=function(){var e=g("em").value.trim(),m=g("msg");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))m.textContent=p.bad;else if(g("pw").value.length<8)m.textContent=p.short;else m.textContent=(md?p.ok2:p.ok1)+e}}
+function route(){closeM();var h=location.hash.slice(1),pg=document.getElementById("page"),hm=document.getElementById("home"),m=h.match(/^p-(\d)-(\d)-(\d+)$/);
+ if(h=="signin"||h=="p-workflow"||m){hm.hidden=true;pg.hidden=false;pg.innerHTML=pageHtml(h,m);if(h=="signin")bindSign();window.scrollTo(0,0)}
+ else{pg.hidden=true;hm.hidden=false;pg.innerHTML="";var e=h&&document.getElementById(h);if(e)e.scrollIntoView()}}
+P.en.q="Questions about “%t”? Write to info@x.example.";P.ar.q="أسئلة حول «%t»؟ راسلنا على info@x.example.";
+var CB={"0-0":"Learn who we are, what we stand for and where we are heading over the next decade.|تعرّف على هويتنا وقيمنا ووجهتنا خلال العقد القادم.","0-1":"Meet the people, boards and community groups that guide and support X.|تعرّف على الأشخاص والمجالس ومجموعات المجتمع التي توجّه X وتدعمها.","0-2":"The services and interfaces that members and developers rely on every day.|الخدمات والواجهات التي يعتمد عليها الأعضاء والمطورون يوميًا.","0-3":"How we are governed: charters, committees, elections and legal documents.|كيف تُدار X: المواثيق واللجان والانتخابات والوثائق القانونية.","0-4":"The rules that protect authors and partners, from privacy to brand use.|القواعد التي تحمي المؤلفين والشركاء، من الخصوصية إلى استخدام العلامة.",
+"1-0":"Everything an author needs to start with a persistent ID and a clean record.|كل ما يحتاجه المؤلف للبدء بمعرّف دائم وسجل منظّم.","1-1":"Videos and the publishing workflow that take a manuscript to print.|فيديوهات ومراحل النشر التي تنقل المخطوطة إلى المطبعة.","1-2":"Manage your record and find support whenever you are stuck.|أدر سجلك وابحث عن الدعم متى احتجت إليه.",
+"2-0":"Membership for organisations: who should join and what each type receives.|العضوية للمؤسسات: من ينبغي أن ينضم وماذا يحصل كل نوع.","2-1":"How to join, what it costs and the terms that apply to members.|كيف تنضم وكم تكلف والشروط التي تسري على الأعضاء.","2-2":"For vendors: how to become a certified provider and the criteria we check.|للمزوّدين: كيف تصبح مزوّدًا معتمدًا والمعايير التي نفحصها.","2-3":"Consortia let groups of institutions join together with shared support.|تتيح الاتحادات لمجموعات المؤسسات الانضمام معًا بدعم مشترك.",
+"3-0":"Workflow guides that show how IDs move through articles, jobs, reviews and grants.|أدلة توضّح كيف تنتقل المعرّفات عبر المقالات والوظائف والتحكيم والمنح.","3-1":"Technical guidance for connecting your system to the registry.|إرشادات تقنية لربط نظامك بالسجل.","3-2":"Proven practices for collecting and sharing IDs in different kinds of system.|ممارسات مجرّبة لجمع المعرّفات ومشاركتها في أنواع الأنظمة المختلفة.","3-3":"Guides for members using the portal to manage accounts and reports.|أدلة للأعضاء الذين يستخدمون البوابة لإدارة الحسابات والتقارير.",
+"4-0":"Support for wider participation around the world, with funding and partners.|دعم المشاركة الأوسع عالميًا بالتمويل والشركاء.","4-1":"Documentation, tools and community for developers building integrations.|وثائق وأدوات ومجتمع للمطورين الذين يبنون التكاملات.","4-2":"Brand assets, outreach materials, open data and statistics.|مواد العلامة والتوعية والبيانات المفتوحة والإحصاءات.",
+"5-0":"News, release notes, stories and use cases from across the community.|أخبار وملاحظات إصدار وقصص وحالات استخدام من المجتمع.","5-1":"Join webinars, in-person gatherings and on-demand sessions.|انضم إلى الندوات واللقاءات الحضورية والجلسات عند الطلب.","5-2":"See who has recently joined, certified or integrated with X.|اطّلع على من انضم أو اعتمد أو تكامل مؤخرًا مع X."};
+var MC=[["Mission and values|الرسالة والقيم|We exist to give every author and reader a trusted, lasting identity.|نسعى لمنح كل مؤلف وقارئ X موثوقة ودائمة.","Open and accountable|الانفتاح والمساءلة|Our reports, policies and decisions are published for everyone to read.|ننشر تقاريرنا وسياساتنا وقراراتنا ليطّلع عليها الجميع.","Run by the community|يديره المجتمع|Authors, institutions and editors help shape our priorities.|يشارك المؤلفون والمؤسسات والمحررون في رسم أولوياتنا."],
+["Free for authors|مجاني للمؤلفين|Create your ID and record at no cost, and keep control of what is shared.|أنشئ معرّفك وسجلك دون تكلفة وتحكّم فيما يُشارك.","Step-by-step help|مساعدة خطوة بخطوة|Short guides, videos and a support team answer the common questions.|أدلة وفيديوهات قصيرة وفريق دعم يجيب عن الأسئلة الشائعة.","Your book, tracked|كتابك قيد المتابعة|See which of the seven publishing stages your manuscript has reached.|تعرّف على المرحلة التي بلغتها مخطوطتك من المراحل السبع."],
+["Clear fees|رسوم واضحة|Fees are set by organisation size and published openly.|تُحدَّد الرسوم بحسب حجم المؤسسة وتُنشر علنًا.","Shared tools|أدوات مشتركة|Members get the portal, the affiliation manager and integration support.|يحصل الأعضاء على البوابة ومدير الانتماءات ودعم التكامل.","Stronger together|معًا أقوى|Consortia pool resources so smaller institutions can take part.|تجمع الاتحادات الموارد لتشارك المؤسسات الصغيرة."],
+["Task-based guides|أدلة حسب المهمة|Each guide follows one job, from first set-up to reporting.|يتناول كل دليل مهمة واحدة من الإعداد الأول حتى التقارير.","Tested practices|ممارسات مجرّبة|Recommendations come from systems already in daily use.|التوصيات مستمدة من أنظمة تعمل فعليًا يوميًا.","Always current|محدّث دائمًا|Pages are versioned, so you can see what changed and when.|الصفحات مؤرشفة بالإصدارات لترى ما تغيّر ومتى."],
+["Ready to use|جاهزة للاستخدام|Logos, display rules and outreach kits you can download.|شعارات وقواعد عرض وحقائب توعية قابلة للتنزيل.","Built for developers|مصمّمة للمطورين|Sandbox and production access with clear API documentation.|وصول تجريبي وإنتاجي مع وثائق واضحة للواجهة.","Funding for inclusion|دعم للشمول|The participation fund helps organisations in under-served regions.|يساعد الصندوق المؤسسات في المناطق الأقل خدمة."],
+["What is new|الجديد|Announcements, release notes and stories from our community.|إعلانات وملاحظات إصدار وقصص من مجتمعنا.","Meet us|التقِ بنا|Webinars, book fairs and on-demand sessions all year.|ندوات ومعارض كتب وجلسات عند الطلب طوال العام.","Member spotlight|أضواء على الأعضاء|New members, partners and integrations as they join.|أعضاء وشركاء وتكاملات جديدة فور انضمامها."]];
+function art(h,id){var a='hsl('+h+',60%,32%)',b='hsl('+(h+50)+',55%,20%)',c='hsl('+(h+20)+',80%,70%)';
+ return '<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="600" height="200" fill="url(#g'+id+')"/><circle cx="500" cy="40" r="90" fill="'+c+'" opacity=".15"/><circle cx="570" cy="175" r="60" fill="'+c+'" opacity=".2"/><g transform="translate(380 60)"><rect width="120" height="22" rx="4" fill="#fff" opacity=".9"/><rect x="10" y="26" width="110" height="22" rx="4" fill="'+c+'"/><rect y="52" width="130" height="22" rx="4" fill="#fff" opacity=".75"/><rect x="6" y="78" width="118" height="22" rx="4" fill="'+c+'" opacity=".8"/><circle cx="185" cy="40" r="28" fill="none" stroke="#fff" stroke-width="3"/><text x="185" y="48" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="sans-serif">iD</text></g></svg>'}
+var _ph=pageHtml;
+pageHtml=function(h,m){if(!m)return _ph(h,m);
+ var mi=+m[1],ci=+m[2],ii=+m[3],col=MN[mi]&&MN[mi][1][ci],s=col&&col[ii];if(!s)return _ph(h,m);
+ var p=P[L],k=L=="ar"?1:0,raw=s[0]=="*"?s.slice(1):s,ti=tx(raw),ml=tx(MN[mi][0]),b=CB[mi+"-"+ci].split("|")[k];
+ var cards=MC[mi].map(function(c){var q=c.split("|");return '<div class="cd"><h3>'+q[k]+'</h3><p>'+q[k+2]+'</p></div>'}).join("");
+ var rel=col.map(function(x,i){var r=x[0]=="*"?x.slice(1):x;return i==ii?"":'<a href="#p-'+mi+'-'+ci+'-'+i+'">'+tx(r)+'</a>'}).join("");
+ return '<div class="ban">'+art(mi*55+170,mi+"-"+ci)+'<div class="bt"><div class="bc"><a href="#home">'+p.home+'</a> › '+ml+'</div><h1>'+ti+'</h1></div></div><div class="cols"><div><p class="lead">'+b+'</p><div class="cds">'+cards+'</div><div class="cta2"><b>'+p.q.replace("%t",ti)+'</b><a class="btn" href="#signin">'+p.id+'</a></div></div><aside class="rel"><b>'+p.rel+'</b>'+rel+'</aside></div>'};
+T.en.st=["Registered authors","Books published","Partner institutions","Publishing stages"];T.ar.st=["مؤلف مسجّل","كتاب منشور","مؤسسة شريكة","مراحل للنشر"];
+function stats(){document.getElementById("stats").innerHTML=["12,400+","860+","45","7"].map(function(n,i){return '<div><b>'+n+'</b><span>'+T[L].st[i]+'</span></div>'}).join("")}
+function foot(){var h="";[0,1,2,4].forEach(function(k){h+='<div><b>'+tx(MN[k][0])+'</b>';MN[k][1].forEach(function(c,ci){var s=c[0],t=s[0]=="*"?s.slice(1):s,r=t.split("@")[1]||"p-"+k+"-"+ci+"-0";h+='<a href="#'+r+'">'+tx(t)+'</a>'});h+='</div>'});document.getElementById("ft").innerHTML=h}
+document.querySelector(".hero").insertAdjacentHTML("afterbegin",'<div class="ha">'+art(190,"h")+'</div>');
+var _r=render;render=function(){_r();buildNav();stats();foot();route()};
+buildNav();stats();foot();route();window.addEventListener("hashchange",route);
+</script>
+</body>
+</html>
